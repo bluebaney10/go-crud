@@ -1,6 +1,7 @@
 package main
 
 import (
+	"github.com/bluebaney10/go-crud/controllers"
 	"github.com/bluebaney10/go-crud/initializers"
 	"github.com/gin-gonic/gin"
 )
@@ -12,10 +13,10 @@ func init() {
 
 func main() {
 	router := gin.Default()
-    router.GET("/ping", func(c *gin.Context) {
-    c.JSON(200, gin.H{
-      "message": "pong",
-    })
-  })
+  router.POST("/posts", controllers.PostCreate)
+  router.GET("/posts", controllers.PostAll)
+  router.GET("/posts/:id", controllers.PostById)
+  router.PUT("/posts/:id", controllers.PostUpdate)
+  router.DELETE("/posts/:id", controllers.PostDelete)
   router.Run()
 }
